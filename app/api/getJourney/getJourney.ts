@@ -1,3 +1,4 @@
+import { vendoRequest } from "@/utils/bahnFetch";
 import { fetchAndValidateJson } from "@/utils/fetchAndValidateJson";
 import { parseHinfahrtReconWithAPI } from "@/utils/parseHinfahrtRecon";
 import { vbidSchema, vendoJourneySchema } from "@/utils/schemas";
@@ -5,10 +6,16 @@ import { t } from "@/utils/trpc-init";
 import { TRPCError } from "@trpc/server";
 import { createClient, type SearchJourneysOptions } from "db-vendo-client";
 import { data as loyaltyCards } from "db-vendo-client/format/loyalty-cards";
-import { profile as dbProfile } from "db-vendo-client/p/db/index";
+import { profile as dbwebProfile } from "db-vendo-client/p/dbweb/index";
 import { prettifyError, z } from "zod/v4";
 
-export const dbClient = createClient(dbProfile, "mail@lukasweihrauch.de");
+// The DB Navigator API used by the `db` profile (app.services-bahn.de) blocks
+// journey searches from any client but the app itself, so we use the bahn.de
+// web API instead. See utils/bahnFetch.ts.
+export const dbClient = createClient(
+	{ ...dbwebProfile, request: vendoRequest },
+	"mail@lukasweihrauch.de"
+);
 
 export const getJourney = t.procedure
 	.input(

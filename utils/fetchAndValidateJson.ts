@@ -1,4 +1,5 @@
 import { type ZodType, prettifyError } from "zod/v4";
+import { type BahnRequestInit, bahnFetch } from "./bahnFetch";
 
 export const fetchAndValidateJson = async <
 	T extends ZodType,
@@ -14,9 +15,9 @@ export const fetchAndValidateJson = async <
 	method?: Method;
 	schema: T;
 	body?: Method extends "GET" ? never : unknown;
-	headers?: HeadersInit;
+	headers?: Record<string, string>;
 }) => {
-	const init: RequestInit = {
+	const init: BahnRequestInit = {
 		method: method ?? "GET",
 		headers: {
 			"Content-Type": "application/json",
@@ -29,7 +30,7 @@ export const fetchAndValidateJson = async <
 		init.body = JSON.stringify(body);
 	}
 
-	const response = await fetch(url, init);
+	const response = await bahnFetch(url, init);
 
 	if (!response.ok) {
 		const errorMessage =
