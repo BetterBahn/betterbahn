@@ -229,8 +229,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       db-vendo-client:
-        specifier: ^6.10.8
-        version: 6.10.8
+        specifier: ^6.11.3
+        version: 6.11.3
       next:
         specifier: 16.4.5
         version: 16.4.5(@types/node@26.6.5)(react-dom@19.2.3(react@19.3.0))(react@19.3.0)
@@ -243,6 +243,9 @@ importers:
       superjson:
         specifier: ^2.2.6
         version: 2.2.6
+      wreq-js:
+        specifier: 3.3.0
+        version: 3.3.0
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4.3.3
@@ -718,6 +721,64 @@ packages:
   '@types/react@19.3.0':
     resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
 
+  '@wreq-js/binding-android-arm64@3.3.0':
+    resolution: {integrity: sha512-R5iZe7JVKm2Sx65b5k/+xLYmY6Y57vHPiqEK4r34MVhH/76nHzv8Qi6MgGnFiwXN7PkigYYdGmO/6FwcrxE9fg==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@wreq-js/binding-darwin-arm64@3.3.0':
+    resolution: {integrity: sha512-c9JL7JCa/W1wBRN6PveysGM2wM4yagjspvyee2Pdb4x/XmZRKprZ4krlw0YWcje4Co4gFULavv8wV2HmIP/4dw==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@wreq-js/binding-darwin-x64@3.3.0':
+    resolution: {integrity: sha512-7OUF/U8GdK2ZbGtwc7CF3cjQGSu/uKZ9K6RwrjQxA8JxEM1r6NQSd4AgFQ7YxoD6JH6ggAvfoUvhtu/+VKspLQ==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@wreq-js/binding-linux-arm64-gnu@3.3.0':
+    resolution: {integrity: sha512-Sw0scJ+BknffMB5qUmOu+XNYLkUTcYsdgo/o+Yf9nF+TEMCuTye0A+6CVR9UQ7IXCyy7sM33AZ74ksEOwgf7vw==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@wreq-js/binding-linux-arm64-musl@3.3.0':
+    resolution: {integrity: sha512-1YcQzW2EP9/RyBSVSfh+YQQxuwAUC9mLXOz1qaAA5KSleUJAgF8BRwom3hCfCvJ8KYu9cMTjoX7U+4aVFIj8Lg==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@wreq-js/binding-linux-x64-gnu@3.3.0':
+    resolution: {integrity: sha512-mr594ylTJvpOOsB5rw+uBwrXbeTyRU6x+zbDXYJXcGRE61WP06biotamtmJ4sXltQtPifyaYWNNduf2/U6oqtA==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@wreq-js/binding-linux-x64-musl@3.3.0':
+    resolution: {integrity: sha512-R0ESeqcwgX4/YSn/BHToDAGYtUintEPW20rfLWGmrUAyDcjznYeKtQ9Bz4rs/MU3FnuCHBFeqe3EOqGtIsSncg==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@wreq-js/binding-win32-arm64-msvc@3.3.0':
+    resolution: {integrity: sha512-MYIvx+gY0Mdog+Uba7TxdrCF2sSl6aJO7kqppY61aitJ+EKDivLLogXQqwt8xAulQTyhYkJImDIktr3LuCo28Q==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@wreq-js/binding-win32-x64-msvc@3.3.0':
+    resolution: {integrity: sha512-J4PKjhDDQ4KKSJclAAC1jNjjdEcauHEBpoghxPVrNEJu7VPGNQOfoDLhPOT/PYWL+mgQWYIPgMUkBPJ3oAx88w==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [win32]
+
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
@@ -759,8 +820,8 @@ packages:
     resolution: {integrity: sha512-GjcqpZhs+HeOvc2dnAJs2Uy3/b8zRNlvTfLCvqFe9J2JYOlQVyuYCjjdsPBTOmJol42sPToPs71wr03kTMVJDw==}
     engines: {node: '>=18'}
 
-  db-vendo-client@6.10.8:
-    resolution: {integrity: sha512-MrARSEhIhNca2dTBPrAUW5E5TX2plJLfcJTfKcbsCcAXH+glDjNWf2IWb7kJybSxYxELdJAWBR5DYO0+HjC7Og==}
+  db-vendo-client@6.11.3:
+    resolution: {integrity: sha512-cvkj3itfQnKaEa89Ns/m2a/sePohE90MKNxNcXrylJArPl2nlqu/hoNz+NiM+qxt/sFSduDoTMRv72PEXTTbIQ==}
     engines: {node: '>=18'}
 
   debug@4.4.3:
@@ -1127,6 +1188,10 @@ packages:
   whatwg-url@5.0.0:
     resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
 
+  wreq-js@3.3.0:
+    resolution: {integrity: sha512-mC8QPmEXPrW0ARQvT2WJgwrv9ISdOiAT/9KfoWcbFvvKaLWlI7NgrAmkAt3swPwCgVlCjD/O8XmQE+M56nM9jg==}
+    engines: {node: '>=20.0.0'}
+
   zod@4.1.13:
     resolution: {integrity: sha512-AvvthqfqrAhNH9dnfmrfKzX5upOdjUVJYFqNSlkmGf64gRaTzlPwz99IHYnVs28qYAybvAlBV+H7pn0saFY4Ig==}
 
@@ -1444,6 +1509,33 @@ snapshots:
     dependencies:
       csstype: 3.2.3
 
+  '@wreq-js/binding-android-arm64@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-darwin-arm64@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-darwin-x64@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-arm64-gnu@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-arm64-musl@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-x64-gnu@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-x64-musl@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-win32-arm64-msvc@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-win32-x64-msvc@3.3.0':
+    optional: true
+
   agent-base@7.1.4: {}
 
   baseline-browser-mapping@2.11.37: {}
@@ -1481,7 +1573,7 @@ snapshots:
       ndjson: 2.0.0
       qs: 6.14.0
 
-  db-vendo-client@6.10.8:
+  db-vendo-client@6.11.3:
     dependencies:
       content-type: 1.0.5
       cross-fetch: 4.1.0
@@ -1834,5 +1926,17 @@ snapshots:
     dependencies:
       tr46: 0.0.3
       webidl-conversions: 3.0.1
+
+  wreq-js@3.3.0:
+    optionalDependencies:
+      '@wreq-js/binding-android-arm64': 3.3.0
+      '@wreq-js/binding-darwin-arm64': 3.3.0
+      '@wreq-js/binding-darwin-x64': 3.3.0
+      '@wreq-js/binding-linux-arm64-gnu': 3.3.0
+      '@wreq-js/binding-linux-arm64-musl': 3.3.0
+      '@wreq-js/binding-linux-x64-gnu': 3.3.0
+      '@wreq-js/binding-linux-x64-musl': 3.3.0
+      '@wreq-js/binding-win32-arm64-msvc': 3.3.0
+      '@wreq-js/binding-win32-x64-msvc': 3.3.0
 
   zod@4.1.13: {}

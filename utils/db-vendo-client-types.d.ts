@@ -35,6 +35,13 @@ declare module "db-vendo-client/format/loyalty-cards" {
 	export const data: Record<string, string>;
 }
 
-declare module "db-vendo-client/p/db/index" {
-	export const profile: unknown;
+declare module "db-vendo-client/p/dbweb/index" {
+	export const profile: object;
+}
+
+declare module "db-vendo-client/lib/request.js" {
+	export function checkIfResponseIsOk(_: {
+		body: unknown;
+		errProps: Record<string, unknown>;
+	}): void;
 }

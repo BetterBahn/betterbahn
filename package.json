@@ -19,11 +19,12 @@
     "@trpc/server": "^11.19.0",
     "@trpc/tanstack-react-query": "^11.16.0",
     "db-hafas-stations": "^2.0.0",
-    "db-vendo-client": "^6.10.8",
+    "db-vendo-client": "^6.11.3",
     "next": "16.4.5",
     "react": "^19.3.0",
     "react-dom": "^19.2.3",
-    "superjson": "^2.2.6"
+    "superjson": "^2.2.6",
+    "wreq-js": "3.3.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
