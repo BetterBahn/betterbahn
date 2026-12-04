@@ -4,8 +4,7 @@ BetterBahn is a web app for finding the best train journeys in Germany. While sp
 You can find out more about the project on our [website](https://betterbahn.de).
 
 > [!WARNING]
-> It seems like Deutsche Bahn has introduced a change that prevents Betterbahn from working.
-> This causes the error `ENOTFOUND app.vendo.noncd.db.de`.
+> BetterBahn relies on a workaround to get past Deutsche Bahn's bot protection, which may break at any time.
 > See https://github.com/BetterBahn/betterbahn/issues/225 for more details.
 
 ## Technology
