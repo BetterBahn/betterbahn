@@ -23,7 +23,7 @@
     "next": "16.5.3",
     "react": "^19.3.0",
     "react-dom": "^19.2.3",
-    "superjson": "^2.2.6",
+    "superjson": "^2.2.7",
     "wreq-js": "3.3.0"
   },
   "devDependencies": {
