@@ -30,7 +30,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.3",
     "oxlint": "^1.43.0",
-    "tailwindcss": "^4.1.18",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "zod": "^4.6.7"
   },
