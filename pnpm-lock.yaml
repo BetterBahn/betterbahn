@@ -263,8 +263,8 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
       zod:
-        specifier: ^4.1.13
-        version: 4.1.13
+        specifier: ^4.6.7
+        version: 4.6.7
 
 packages:
 
@@ -1240,8 +1240,8 @@ packages:
     resolution: {integrity: sha512-mC8QPmEXPrW0ARQvT2WJgwrv9ISdOiAT/9KfoWcbFvvKaLWlI7NgrAmkAt3swPwCgVlCjD/O8XmQE+M56nM9jg==}
     engines: {node: '>=20.0.0'}
 
-  zod@4.1.13:
-    resolution: {integrity: sha512-AvvthqfqrAhNH9dnfmrfKzX5upOdjUVJYFqNSlkmGf64gRaTzlPwz99IHYnVs28qYAybvAlBV+H7pn0saFY4Ig==}
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -2015,4 +2015,4 @@ snapshots:
       '@wreq-js/binding-win32-arm64-msvc': 3.3.0
       '@wreq-js/binding-win32-x64-msvc': 3.3.0
 
-  zod@4.1.13: {}
+  zod@4.6.7: {}
