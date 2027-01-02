@@ -3,58 +3,65 @@
 import type { AppRouter } from "@/app/api/[trpc]/route";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
+	createTRPCClient,
 	httpBatchLink,
 	httpSubscriptionLink,
 	loggerLink,
+	routerType,
 	splitLink,
 } from "@trpc/client";
-import { createTRPCReact } from "@trpc/react-query";
+import { createTRPCContext } from "@trpc/tanstack-react-query";
+import { useState } from "react";
 import SuperJSON from "superjson";
 
-const queryClient = new QueryClient({
-	defaultOptions: {
-		queries: {
-			refetchOnMount: false,
-			refetchOnReconnect: false,
-			refetchOnWindowFocus: false,
-			refetchInterval: false,
-			refetchIntervalInBackground: false,
-			retry: false,
-		},
-	},
-});
-
-export const trpc = createTRPCReact<AppRouter>();
-
-const trpcClient = trpc.createClient({
-	links: [
-		// adds pretty logs to your console in development and logs errors in production
-		loggerLink(),
-		splitLink({
-			// uses the httpSubscriptionLink for subscriptions
-			condition: (op) => op.type === "subscription",
-			true: httpSubscriptionLink({
-				transformer: SuperJSON,
-				url: `/api`,
+function makeTRPCClient() {
+	return createTRPCClient({
+		router: routerType<AppRouter>(),
+		links: [
+			loggerLink(),
+			splitLink({
+				condition: (op) => op.type === "subscription",
+				true: httpSubscriptionLink({
+					transformer: SuperJSON,
+					url: "/api",
+				}),
+				false: httpBatchLink({
+					transformer: SuperJSON,
+					url: "/api",
+				}),
 			}),
-			false: httpBatchLink({
-				transformer: SuperJSON,
-				url: `/api`,
-			}),
-		}),
-	],
-});
+		],
+	});
+}
+
+const { TRPCProvider, useTRPC } = createTRPCContext({ client: makeTRPCClient });
+export { useTRPC };
 
 export function TRPCReactProvider(
 	props: Readonly<{
 		children: React.ReactNode;
 	}>
 ) {
+	const [queryClient] = useState(
+		() =>
+			new QueryClient({
+				defaultOptions: {
+					queries: {
+						refetchOnMount: false,
+						refetchOnReconnect: false,
+						refetchOnWindowFocus: false,
+						retry: false,
+					},
+				},
+			})
+	);
+	const [trpcClient] = useState(makeTRPCClient);
+
 	return (
-		<trpc.Provider client={trpcClient} queryClient={queryClient}>
-			<QueryClientProvider client={queryClient}>
+		<QueryClientProvider client={queryClient}>
+			<TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
 				{props.children}
-			</QueryClientProvider>
-		</trpc.Provider>
+			</TRPCProvider>
+		</QueryClientProvider>
 	);
 }

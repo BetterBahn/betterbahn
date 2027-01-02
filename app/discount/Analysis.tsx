@@ -2,7 +2,8 @@ import { OriginalJourneyCard } from "@/components/discount/OriginalJourneyCard";
 import { SplitOptionsCardContent } from "@/components/discount/SplitOptionsCard";
 import type { Progress } from "@/components/discount/StatusBox";
 import type { VendoJourney } from "@/utils/schemas";
-import { trpc } from "@/utils/TRPCProvider";
+import { useTRPC } from "@/utils/TRPCProvider";
+import { useSubscription } from "@trpc/tanstack-react-query";
 import { useState, type Dispatch } from "react";
 import type { SplitAnalysis } from "../api/analyzeJourney";
 import { useUrlParams } from "./useUrlParams";
@@ -19,26 +20,29 @@ export const ComparisonView = ({
 	setAnalysisError,
 }: Props) => {
 	const params = useUrlParams();
+	const trpc = useTRPC();
 	const [splitOptions, setSplitPoints] = useState<SplitAnalysis[] | null>(null);
 
-	const analysisSubscription = trpc.analyzeJourney.useSubscription(
-		{ ...params, journey },
-		{
-			onError: (err) => setAnalysisError(err.message),
-			onData(data) {
-				switch (data.type) {
-					case "processing": {
-						setProgress(data);
-						break;
+	const analysisSubscription = useSubscription(
+		trpc.analyzeJourney.subscriptionOptions(
+			{ ...params, journey },
+			{
+				onError: (err) => setAnalysisError(err.message),
+				onData(data) {
+					switch (data.type) {
+						case "processing": {
+							setProgress(data);
+							break;
+						}
+						case "complete": {
+							setProgress(null);
+							setSplitPoints(data.splitOptions);
+							break;
+						}
 					}
-					case "complete": {
-						setProgress(null);
-						setSplitPoints(data.splitOptions);
-						break;
-					}
-				}
-			},
-		}
+				},
+			}
+		)
 	);
 
 	if (splitOptions === null) {

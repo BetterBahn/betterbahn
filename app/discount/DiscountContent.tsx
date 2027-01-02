@@ -2,14 +2,16 @@ import { ErrorDisplay } from "@/components/discount/ErrorDisplay";
 import { StatusBox, type Progress } from "@/components/discount/StatusBox";
 import { Journey } from "@/components/Journey";
 import type { VendoJourney } from "@/utils/schemas";
-import { trpc } from "@/utils/TRPCProvider";
+import { useTRPC } from "@/utils/TRPCProvider";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ComparisonView } from "./Analysis";
 import { useUrlParams } from "./useUrlParams";
 
 export const DiscountContent = () => {
 	const params = useUrlParams();
-	const journeysQuery = trpc.getJourney.useQuery(params);
+	const trpc = useTRPC();
+	const journeysQuery = useQuery(trpc.getJourney.queryOptions(params));
 
 	const [analysisProgress, setAnalysisProgress] = useState<Progress | null>(
 		null

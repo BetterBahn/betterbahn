@@ -45,7 +45,7 @@ export function extractSplitPoints(journey: VendoJourney) {
 
 	if (uniqueStops.length === 0) {
 		throw new TRPCError({
-			code: "INTERNAL_SERVER_ERROR",
+			code: "BAD_REQUEST",
 			message: "No split points found",
 		});
 	}
