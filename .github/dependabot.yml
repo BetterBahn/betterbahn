@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "quarterly" 
+    groups:
+      trpc:
+        patterns:
+          - "@trpc/*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
